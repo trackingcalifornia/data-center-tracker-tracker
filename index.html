@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Center Tracker Tracker</title>
+  <meta name="description" content="A resource for researchers, advocates, and communities to find available datasets, mapping tools, and websites tracking data center development in the USA.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Data Center <span class="accent">Tracker Tracker</span></h1>
+    <p class="tagline">A resource for researchers, advocates, and communities to find available datasets, mapping tools, and websites tracking data center development in the USA.</p>
+    <div class="stats-bar" id="stats-bar">
+      <!-- Populated by JS -->
+    </div>
+  </header>
+
+  <main>
+    <div class="filters">
+      <div class="filter-group">
+        <label for="search">Search</label>
+        <input type="text" id="search" placeholder="Name, maintainer, notes...">
+      </div>
+      <div class="filter-group">
+        <label for="filter-category">Category</label>
+        <select id="filter-category">
+          <option value="">All categories</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-access">Access</label>
+        <select id="filter-access">
+          <option value="">All access types</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-data">Has data on</label>
+        <select id="filter-data">
+          <option value="">Any data type</option>
+          <option value="has_locations">Facility locations</option>
+          <option value="has_power">Power / energy</option>
+          <option value="has_water">Water usage</option>
+          <option value="has_emissions">Emissions / air quality</option>
+          <option value="has_community">Community impact</option>
+          <option value="has_permits">Permits / zoning</option>
+          <option value="has_policy">Policy / legislation</option>
+          <option value="has_subsidies">Subsidies / tax incentives</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="results-count" id="results-count"></div>
+    <div class="catalog-grid" id="catalog-grid">
+      <!-- Populated by JS -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-text">
+      <p>Compiled by <a href="https://trackingcalifornia.org" target="_blank">Tracking California</a>. Last updated <span id="last-updated"></span>.</p>
+      <p>Know of a tracker we're missing? <a href="mailto:joanna.wilkin@trackingcalifornia.org">Get in touch</a>.</p>
+    </div>
+    <div class="footer-logo">
+      <a href="https://trackingcalifornia.org" target="_blank">
+        <img src="assets/tracking-logo-H.png" alt="Tracking California">
+      </a>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

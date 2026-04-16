@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>California Data Centers & Disadvantaged Communities | Data Center Tracker Tracker</title>
+  <meta name="description" content="Interactive map of California data centers overlaid with SB 535 Disadvantaged Community census tracts.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
+      color: var(--white);
+      padding: 2rem;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .page-header .subtitle {
+      font-weight: 300;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+    .draft-banner {
+      background: var(--orange);
+      color: var(--white);
+      text-align: center;
+      padding: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .content-section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    .content-section h2 {
+      font-size: 1.3rem;
+      color: var(--blue-dark);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--blue-pale);
+    }
+    .map-container {
+      width: 100%;
+      height: 550px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+      background: var(--gray-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-placeholder {
+      text-align: center;
+      color: var(--gray-500);
+    }
+    .map-placeholder p {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .map-placeholder small {
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .analysis-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .analysis-card h3 {
+      font-size: 1rem;
+      color: var(--blue-dark);
+      margin-bottom: 1rem;
+    }
+    .analysis-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .analysis-table th {
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 2px solid var(--blue-pale);
+      color: var(--gray-700);
+      font-weight: 600;
+    }
+    .analysis-table td {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .analysis-table tr:last-child td {
+      border-bottom: none;
+    }
+    .highlight-number {
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+    .methodology {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .methodology h3 {
+      font-size: 1rem;
+      color: var(--blue-dark);
+      margin-bottom: 0.75rem;
+    }
+    .methodology ul {
+      margin-left: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .methodology li {
+      margin-bottom: 0.3rem;
+    }
+    @media (max-width: 768px) {
+      .analysis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="draft-banner">
+    DRAFT — This page is under development and not yet published.
+  </div>
+
+  <header class="page-header">
+    <h1>California Data Centers &amp; Disadvantaged Communities</h1>
+    <p class="subtitle">Data centers overlaid with SB 535 Disadvantaged Community census tracts</p>
+  </header>
+
+  <div class="content-section">
+
+    <h2>Map</h2>
+    <div class="map-container">
+      <div class="map-placeholder">
+        <p>Interactive map coming soon</p>
+        <small>Will display 89 California data center locations layered with 2,310 SB 535 DAC census tracts</small>
+      </div>
+    </div>
+
+    <h2>Analysis</h2>
+    <div class="analysis-grid">
+      <div class="analysis-card">
+        <h3>National: CEJST Disadvantaged Tracts</h3>
+        <table class="analysis-table">
+          <thead>
+            <tr><th>Distance</th><th>Count</th><th>%</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Within tract</td><td class="highlight-number">511</td><td>23.5%</td></tr>
+            <tr><td>Within 1 mile</td><td class="highlight-number">1,024</td><td>47.1%</td></tr>
+            <tr><td>Within 3 miles</td><td class="highlight-number">1,577</td><td>72.6%</td></tr>
+            <tr><td>Within 5 miles</td><td class="highlight-number">1,822</td><td>83.8%</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.8rem; color:var(--gray-500); margin-top:0.75rem;">n = 2,173 US data centers</p>
+      </div>
+
+      <div class="analysis-card">
+        <h3>California: SB 535 DAC Tracts</h3>
+        <table class="analysis-table">
+          <thead>
+            <tr><th>Distance</th><th>Count</th><th>%</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Within tract</td><td class="highlight-number">24</td><td>27.0%</td></tr>
+            <tr><td>Within 1 mile</td><td class="highlight-number">62</td><td>69.7%</td></tr>
+            <tr><td>Within 3 miles</td><td class="highlight-number">75</td><td>84.3%</td></tr>
+            <tr><td>Within 5 miles</td><td class="highlight-number">80</td><td>89.9%</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.8rem; color:var(--gray-500); margin-top:0.75rem;">n = 89 California data centers</p>
+      </div>
+    </div>
+
+    <h2>Methodology</h2>
+    <div class="methodology">
+      <h3>Data sources</h3>
+      <ul>
+        <li><strong>Data centers:</strong> Combined dataset from FracTracker Alliance, Epoch AI Frontier Data Centers, and PNNL Data Center Atlas (OpenStreetMap-derived). 2,173 US facilities total, 89 in California.</li>
+        <li><strong>National disadvantaged tracts:</strong> Climate and Economic Justice Screening Tool (CEJST) v2.0. Census tracts flagged as disadvantaged (SN_C = 1). 28,569 of 74,134 tracts nationally.</li>
+        <li><strong>California disadvantaged tracts:</strong> SB 535 Disadvantaged Communities (2022 designation), based on CalEnviroScreen scores. 2,310 census tracts.</li>
+      </ul>
+
+      <h3>Buffer analysis</h3>
+      <p>Data center point locations were buffered at three distances (1 mile, 3 miles, 5 miles) plus direct tract overlap. Distances calculated using NAD83 / Conus Albers Equal Area projection (EPSG:5070). A data center is counted at a given tier if its buffer intersects any disadvantaged tract polygon.</p>
+
+      <h3>Buffer justification</h3>
+      <ul>
+        <li><strong>1 mile:</strong> Immediate neighborhood impact zone — captures noise, local traffic, and direct air quality effects from backup diesel generators.</li>
+        <li><strong>3 miles:</strong> Aligns with EPA's near-facility community definition used in some environmental justice screening contexts.</li>
+        <li><strong>5 miles:</strong> Broader infrastructure impact zone — grid stress, water drawdown from cooling systems, and truck route effects during construction and operation.</li>
+      </ul>
+
+      <h3>Caveats</h3>
+      <ul>
+        <li>Point-in-polygon analysis uses geocoded addresses or centroids, not full facility footprints. A large campus may span multiple tracts.</li>
+        <li>The combined dataset is not exhaustive. dcmap.us reports 4,629+ facilities nationally but does not offer bulk data downloads.</li>
+        <li>PNNL Atlas data is derived from OpenStreetMap and reflects what has been mapped by the community — coverage varies by region.</li>
+        <li>FracTracker community pushback data reflects reported advocacy, not the absence of concern — lower pushback rates in disadvantaged tracts may reflect barriers to organizing rather than acceptance.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-text">
+      <p><a href="index.html">&larr; Back to Tracker Catalog</a></p>
+      <p>Compiled by <a href="https://trackingcalifornia.org" target="_blank">Tracking California</a>.</p>
+    </div>
+    <div class="footer-logo">
+      <a href="https://trackingcalifornia.org" target="_blank">
+        <img src="assets/tracking-logo-H.png" alt="Tracking California">
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>
